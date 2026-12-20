@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OptionClaw AI — Research Intake</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">OPTIONCLAW AI · RESEARCH &amp; PAPER EDITION</p>
+    <h1>Research Intake</h1>
+    <p class="sub">Capture a symbol, strategy and market read, then export it as a structured JSON for the OptionClaw pipeline. No live orders; research only.</p>
+  </header>
+
+  <form id="intake" autocomplete="off">
+    <section class="grid">
+      <label>Ticker / symbol
+        <input id="symbol" type="text" placeholder="SPY" required>
+      </label>
+      <label>Strategy
+        <select id="strategy">
+          <option value="bull_put">Bull put</option>
+          <option value="bear_call">Bear call</option>
+          <option value="iron_condor">Iron condor</option>
+          <option value="time_bull_put">Time bull put</option>
+          <option value="time_bear_call">Time bear call</option>
+          <option value="covered_call">Covered call (analysis)</option>
+          <option value="long_put">Long put</option>
+          <option value="long_call">Long call</option>
+        </select>
+      </label>
+      <label>Spot
+        <input id="spot" type="number" step="0.01" placeholder="e.g. 400">
+      </label>
+      <label>Support
+        <input id="support" type="number" step="0.01" placeholder="e.g. 380">
+      </label>
+      <label>Resistance
+        <input id="resistance" type="number" step="0.01" placeholder="e.g. 420">
+      </label>
+      <label>Trend
+        <select id="trend">
+          <option value="up">Up</option>
+          <option value="down">Down</option>
+          <option value="range">Range</option>
+        </select>
+      </label>
+      <label>Posture
+        <select id="posture">
+          <option value="up">Up</option>
+          <option value="down">Down</option>
+          <option value="mixed">Mixed</option>
+        </select>
+      </label>
+      <label>Event review
+        <select id="events">
+          <option value="clear">Clear</option>
+          <option value="unknown">Unknown / hold</option>
+        </select>
+      </label>
+    </section>
+
+    <label class="full">Review notes / observations
+      <textarea id="notes" rows="4" placeholder="Catalysts, earnings, macro context, confirmation notes…"></textarea>
+    </label>
+
+    <div class="actions">
+      <button type="submit">Generate JSON</button>
+      <button type="button" id="download" disabled>Download JSON</button>
+    </div>
+  </form>
+
+  <section class="output">
+    <p class="eyebrow">GENERATED INTAKE</p>
+    <pre id="out" aria-live="polite">Fill the form and press “Generate JSON”.</pre>
+  </section>
+
+  <footer>Local research intake. Data never leaves this page until you export it.</footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
